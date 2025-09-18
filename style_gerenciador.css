@@ -148,9 +148,29 @@ strong {
     /* garante alinhamento no container */
 }
 
+.footer {
+    width: 100%;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 0.9em;
+    color: #a0a0a0;
+    position: fixed; /* Fixa o footer na tela */
+    bottom: 0; /* Alinha na parte inferior */
+    left: 0; /* Alinha na parte esquerda */
+    background-color: #2c5364; /* Cor de fundo para combinar com o layout */
+    border-top: 1px solid #4a6c78; /* Linha sutil para separação */
+    z-index: 999; /* Garante que ele fique por cima de outros elementos */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+}
+
 
 /* --- Responsividade para Celulares e Telas Menores (já presente) --- */
 @media (max-width: 768px) {
+    .footer {
+        font-size: 0.75em;
+        padding: 8px 0;
+    }
+    
     header h1 {
         font-size: 1.8em;
     }

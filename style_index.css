@@ -16,6 +16,7 @@ body {
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
+    padding-bottom: 70px;
 }
 
 /* ===== TÍTULOS ===== */
@@ -199,11 +200,26 @@ tr:hover {
     line-height: 1.5;
 }
 
+.footer {
+    width: 100%;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 0.9em;
+    color: #7f8c8d;
+    position: fixed; /* Fixa o footer na tela */
+    bottom: 0; /* Alinha na parte inferior */
+    left: 0; /* Alinha na parte esquerda */
+    background-color: #f7f9fa; /* Um fundo sutil para destacá-lo */
+    border-top: 1px solid #dcdde1; /* Uma linha para separar do conteúdo */
+    z-index: 1000; /* Garante que ele fique por cima de outros elementos se necessário */
+}
+
 /* ===== Otimizações para Telas Pequenas (Celulares) */
 
 @media (max-width: 768px) {
     body {
         padding: 20px 10px;
+        padding-bottom: 50px; /* Ajusta o padding para a nova altura do footer */
     }
 
     h1 {
@@ -274,6 +290,12 @@ tr:hover {
         align-items: center;
         justify-content: center;
     }
+
+    .footer {
+        font-size: 0.8em; /* Diminui a fonte em telas menores */
+        padding: 10px 0;
+    }
+
 }
 
 /* ===== Otimizações para Telas Grandes (TVs)*/
