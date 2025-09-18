@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualização de Dados em Tempo Real</title>
+    <link rel="stylesheet" href="style_gerenciador.css">
+    <!-- Fonte moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fa-solid fa-chart-line"></i> Dados em Tempo Real</h1>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2><i class="fa-solid fa-briefcase"></i> Serviços</h2>
+            <ul id="lista-servicos"></ul>
+        </div>
+
+        <div class="container">
+            <h2><i class="fa-solid fa-cart-shopping"></i> Compras</h2>
+            <ul id="lista-compras"></ul>
+        </div>
+
+        <div class="container">
+            <h2><i class="fa-solid fa-bullhorn"></i> Informativos</h2>
+            <ul id="lista-informativos"></ul>
+        </div>
+    </main>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+    <script src="script_gerenciador.js"></script>
+</body>
+</html>

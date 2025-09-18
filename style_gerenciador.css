@@ -1,0 +1,209 @@
+/* Reset + Fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+}
+
+/* Cabeçalho */
+header h1 {
+    font-size: 2.4em;
+    font-weight: 800;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #ffdd57;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 0px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Containers */
+.container {
+    background: linear-gradient(145deg, #1f2c3a, #243447);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    padding: 30px 25px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 850px;
+    display: none;
+    /* Controlado via JS */
+    animation: fadeInUp 0.9s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Títulos das seções maiores e centralizados */
+.container h2 {
+    font-size: 2em;
+    /* aumentei o tamanho */
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 25px;
+    text-align: center;
+    /* centralizado */
+}
+
+/* Títulos */
+.container h2 {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* Listas */
+ul {
+    list-style: none;
+}
+
+ul li {
+    background: #ffffff15;
+    border-left: 5px solid #ffdd57;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #f5f5f5;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+ul li:hover {
+    transform: translateX(8px);
+    background: #ffffff25;
+}
+
+strong {
+    color: #ffdd57;
+    font-weight: 600;
+}
+
+/* Animação */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item-titulo {
+    font-size: 1.4em;
+    /* maior que o texto padrão */
+    font-weight: 700;
+    color: #ffdd57;
+    /* mantém destaque */
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.item-descricao {
+    white-space: pre-wrap;
+    /* mantém quebras de linha e espaços */
+    word-wrap: break-word;
+    /* quebra palavras longas se necessário */
+    font-size: 1.1em;
+    /* aumenta a descrição */
+    font-weight: 400;
+    color: #f1f1f1;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.container h2 {
+    font-size: 2em;
+    /* tamanho maior */
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 25px;
+    text-align: center;
+    /* centraliza o texto */
+    width: 100%;
+    /* garante alinhamento no container */
+}
+
+
+/* --- Responsividade para Celulares e Telas Menores (já presente) --- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3em;
+    }
+
+    .container h2 {
+        font-size: 1.4em;
+    }
+
+    ul li {
+        font-size: 14px;
+    }
+}
+
+/* --- Responsividade para Telas Maiores (TVs) --- */
+@media (min-width: 1600px) {
+    body {
+        padding: 60px 40px;
+    }
+
+    header h1 {
+        font-size: 3.5em;
+        margin-bottom: 60px;
+    }
+
+    .container {
+        max-width: 1200px;
+        padding: 50px 40px;
+        border-radius: 25px;
+    }
+
+    .container h2 {
+        font-size: 2.8em;
+    }
+
+    .item-titulo {
+        font-size: 1.8em;
+    }
+
+    .item-descricao {
+        font-size: 1.3em;
+    }
+
+    ul li {
+        padding: 25px 30px;
+    }
+}

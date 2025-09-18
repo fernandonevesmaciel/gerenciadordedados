@@ -1,0 +1,300 @@
+/* ===== RESET BÁSICO ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(135deg, #eceff1, #f7f9fa);
+    color: #2c3e50;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+    color: #2c3e50;
+    font-size: 2.8em;
+    margin-bottom: 40px;
+    text-align: center;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #34495e;
+    font-weight: 600;
+    border-bottom: 3px solid #3498db22;
+    padding-bottom: 10px;
+}
+
+h3 {
+    text-align: center;
+    font-size: 1.5em;
+    color: #2980b9;
+    margin-bottom: 20px;
+}
+
+/* ===== CONTAINERS ===== */
+.container {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 900px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== FORMULÁRIO ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+label {
+    font-weight: 600;
+    color: #555;
+}
+
+select,
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 1em;
+    background: #f9f9f9;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+select:focus,
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ===== BOTÃO PRINCIPAL ===== */
+button[type="submit"] {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button[type="submit"]:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+
+/* ===== TABELAS ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+thead {
+    background: #3498db;
+    color: #fff;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ecf0f1;
+    font-size: 0.95em;
+    vertical-align: middle;
+}
+
+th {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+td {
+    color: #2c3e50;
+}
+
+/* ===== HOVER DA LINHA ===== */
+tr:hover {
+    background: #f5faff;
+}
+
+/* ===== BOTÕES DE AÇÃO ===== */
+.editar-btn,
+.excluir-btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: transform 0.2s, opacity 0.2s;
+    width: 80px;
+    margin: 2px;
+}
+
+.editar-btn {
+    background: #2ecc71;
+    color: white;
+    margin-right: 5px;
+}
+
+.editar-btn:hover {
+    background: #27ae60;
+    transform: scale(1.05);
+}
+
+.excluir-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.excluir-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Estilo para manter a formatação do textarea */
+.item-descricao {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+/* ===== Otimizações para Telas Pequenas (Celulares) */
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+
+    .container {
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Tabela responsiva: cada célula se torna um "bloco" */
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr {
+        margin: 0 0 20px 0;
+        border: 1px solid #ecf0f1;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    td {
+        border-bottom: 1px solid #ecf0f1;
+        position: relative;
+        padding-left: 50%;
+        text-align: center;
+    }
+
+    td:last-child {
+        border-bottom: 0;
+    }
+
+    /* Adiciona os cabeçalhos como "rótulos" para cada dado */
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+    }
+
+    /* Estiliza os botões de ação para a versão mobile */
+    td:last-of-type {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ===== Otimizações para Telas Grandes (TVs)*/
+
+@media (min-width: 1600px) {
+    h1 {
+        font-size: 3.5em;
+    }
+
+    .container {
+        max-width: 1200px;
+        padding: 50px;
+    }
+
+    h2 {
+        font-size: 2.5em;
+    }
+
+    th,
+    td {
+        padding: 20px;
+        font-size: 1.1em;
+    }
+}
