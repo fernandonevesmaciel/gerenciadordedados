@@ -15,6 +15,7 @@ const db = firebase.firestore();
 // Array de coleções e seus respectivos IDs de lista no HTML
 const colecoesParaExibir = [
     { nome: 'servico', id: 'lista-servicos' },
+    { nome: 'servico-terceiros', id: 'lista-servicos-terceiros' },
     { nome: 'compra', id: 'lista-compras' },
     { nome: 'informativo', id: 'lista-informativos' }
 ];
