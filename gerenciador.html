@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +11,10 @@
     <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
     <header>
-        <h1><i class="fa-solid fa-chart-line"></i>Recados Manutenção Pioneiro</h1>
+        <h1><i class="fa-solid fa-chart-line"></i> Recados Manutenção Pioneiro</h1>
     </header>
 
     <main>
@@ -21,7 +23,7 @@
             <ul id="lista-servicos"></ul>
         </div>
 
-         <div class="container">
+        <div class="container">
             <h2><i class="fa-solid fa-briefcase"></i> Serviços - PJ (Terceiro)</h2>
             <ul id="lista-servicos-terceiros"></ul>
         </div>
@@ -35,15 +37,24 @@
             <h2><i class="fa-solid fa-bullhorn"></i> Informativos</h2>
             <ul id="lista-informativos"></ul>
         </div>
+
+        <!-- Forço display:block no alert container para evitar problemas de CSS que possam esconder -->
+        <div class="container alerta" id="container-alertas">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> ALERTAS DE VENCIMENTO</h2>
+            <ul id="lista-alertas"></ul>
+        </div>
     </main>
 
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+
+    <!-- Script do gerenciador -->
     <script src="script_gerenciador.js"></script>
 
     <footer class="footer">
         <p>Desenvolvido por Fernando Maciel</p>
     </footer>
 </body>
+
 </html>

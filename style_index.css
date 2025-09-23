@@ -5,10 +5,13 @@
     box-sizing: border-box;
 }
 
+/* ===== GOOGLE FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
 /* ===== BODY ===== */
 body {
     font-family: "Poppins", Arial, sans-serif;
-    background: linear-gradient(135deg, #eceff1, #f7f9fa);
+    background: linear-gradient(135deg, #e9f2f9, #fdfdfd);
     color: #2c3e50;
     margin: 0;
     padding: 40px 20px;
@@ -27,23 +30,17 @@ h1 {
     text-align: center;
     letter-spacing: 1px;
     font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.05);
 }
 
 h2 {
-    font-size: 2em;
+    font-size: 1.9em;
     text-align: center;
     margin-bottom: 20px;
     color: #34495e;
     font-weight: 600;
-    border-bottom: 3px solid #3498db22;
+    border-bottom: 3px solid #3498db33;
     padding-bottom: 10px;
-}
-
-h3 {
-    text-align: center;
-    font-size: 1.5em;
-    color: #2980b9;
-    margin-bottom: 20px;
 }
 
 /* ===== CONTAINERS ===== */
@@ -55,12 +52,12 @@ h3 {
     margin-bottom: 30px;
     width: 100%;
     max-width: 900px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .container:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
 }
 
 /* ===== FORMULÁRIO ===== */
@@ -78,21 +75,24 @@ label {
 
 select,
 input[type="text"],
-textarea {
+textarea,
+input[type="date"] {
     width: 100%;
     padding: 14px;
     border: 1px solid #dcdde1;
     border-radius: 8px;
     font-size: 1em;
     background: #f9f9f9;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: all 0.3s;
 }
 
 select:focus,
 input[type="text"]:focus,
-textarea:focus {
+textarea:focus,
+input[type="date"]:focus {
     border-color: #3498db;
-    box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.25);
     outline: none;
 }
 
@@ -111,12 +111,13 @@ button[type="submit"] {
     cursor: pointer;
     font-size: 1.1em;
     font-weight: 600;
-    transition: transform 0.2s, opacity 0.2s;
+    transition: all 0.25s ease;
 }
 
 button[type="submit"]:hover {
-    opacity: 0.9;
-    transform: scale(1.03);
+    opacity: 0.95;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 14px rgba(52, 152, 219, 0.35);
 }
 
 /* ===== TABELAS ===== */
@@ -143,18 +144,12 @@ td {
     vertical-align: middle;
 }
 
-th {
-    font-weight: 600;
-    letter-spacing: 0.5px;
+tbody tr:nth-child(even) {
+    background: #f7fbff;
 }
 
-td {
-    color: #2c3e50;
-}
-
-/* ===== HOVER DA LINHA ===== */
 tr:hover {
-    background: #f5faff;
+    background: #eef6ff;
 }
 
 /* ===== BOTÕES DE AÇÃO ===== */
@@ -166,15 +161,14 @@ tr:hover {
     cursor: pointer;
     font-size: 0.9em;
     font-weight: bold;
-    transition: transform 0.2s, opacity 0.2s;
-    width: 80px;
+    transition: all 0.2s;
+    width: 90px;
     margin: 2px;
 }
 
 .editar-btn {
     background: #2ecc71;
     color: white;
-    margin-right: 5px;
 }
 
 .editar-btn:hover {
@@ -192,7 +186,7 @@ tr:hover {
     transform: scale(1.05);
 }
 
-/* Estilo para manter a formatação do textarea */
+/* ===== DESCRIÇÃO FORMATADA ===== */
 .item-descricao {
     white-space: pre-wrap;
     word-wrap: break-word;
@@ -200,43 +194,41 @@ tr:hover {
     line-height: 1.5;
 }
 
+/* ===== FOOTER ===== */
 .footer {
     width: 100%;
     padding: 15px 0;
     text-align: center;
-    font-size: 0.9em;
-    color: #7f8c8d;
-    position: fixed; /* Fixa o footer na tela */
-    bottom: 0; /* Alinha na parte inferior */
-    left: 0; /* Alinha na parte esquerda */
-    background-color: #f7f9fa; /* Um fundo sutil para destacá-lo */
-    border-top: 1px solid #dcdde1; /* Uma linha para separar do conteúdo */
-    z-index: 1000; /* Garante que ele fique por cima de outros elementos se necessário */
+    font-size: 0.85em;
+    color: #ffffff;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background-color: #2c3e50;
+    border-top: 2px solid #3498db;
+    z-index: 1000;
 }
 
-/* ===== Otimizações para Telas Pequenas (Celulares) */
-
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
     body {
         padding: 20px 10px;
-        padding-bottom: 50px; /* Ajusta o padding para a nova altura do footer */
+        padding-bottom: 60px;
     }
 
     h1 {
-        font-size: 2em;
+        font-size: 2.1em;
         margin-bottom: 20px;
     }
 
     h2 {
-        font-size: 1.5em;
+        font-size: 1.4em;
     }
 
     .container {
         padding: 20px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     }
 
-    /* Tabela responsiva: cada célula se torna um "bloco" */
     table,
     thead,
     tbody,
@@ -247,16 +239,13 @@ tr:hover {
     }
 
     thead tr {
-        position: absolute;
-        top: -9999px;
-        left: -9999px;
+        display: none;
     }
 
     tr {
         margin: 0 0 20px 0;
         border: 1px solid #ecf0f1;
         border-radius: 8px;
-        overflow: hidden;
     }
 
     td {
@@ -270,53 +259,24 @@ tr:hover {
         border-bottom: 0;
     }
 
-    /* Adiciona os cabeçalhos como "rótulos" para cada dado */
     td::before {
         content: attr(data-label);
         position: absolute;
         left: 6px;
         width: 45%;
-        padding-right: 10px;
-        white-space: nowrap;
         text-align: left;
         font-weight: bold;
     }
 
-    /* Estiliza os botões de ação para a versão mobile */
     td:last-of-type {
         text-align: center;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
+        gap: 6px;
     }
 
     .footer {
-        font-size: 0.8em; /* Diminui a fonte em telas menores */
+        font-size: 0.75em;
         padding: 10px 0;
-    }
-
-}
-
-/* ===== Otimizações para Telas Grandes (TVs)*/
-
-@media (min-width: 1600px) {
-    h1 {
-        font-size: 3.5em;
-    }
-
-    .container {
-        max-width: 1200px;
-        padding: 50px;
-    }
-
-    h2 {
-        font-size: 2.5em;
-    }
-
-    th,
-    td {
-        padding: 20px;
-        font-size: 1.1em;
     }
 }

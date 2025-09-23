@@ -1,5 +1,4 @@
-// Cole aqui o seu código de configuração do Firebase
-// Lembre-se de substituir os valores pelos seus dados REAIS
+// Configuração do Firebase
 const firebaseConfig = {
     apiKey: "AIzaSyDgykarE9HBKYOpqEA7HTA8Hw0dkSUIEko",
     authDomain: "gerenciadordedados-3cded.firebaseapp.com",
@@ -10,7 +9,6 @@ const firebaseConfig = {
     measurementId: "G-431D9B9DXM"
 };
 
-// Inicialize o Firebase
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
@@ -26,86 +24,102 @@ const tabelasGerenciamento = document.getElementById('tabelas-gerenciamento');
 let documentoIdParaEditar = null;
 let colecaoParaEditar = null;
 
-// Inicialmente esconde os campos de entrada
+// Inicialmente esconde os campos
 camposFormulario.style.display = 'none';
 
-// Evento que escuta a mudança na caixa de seleção
+// Exibir campos ao mudar tipo
 selectTipoDado.addEventListener('change', (e) => {
     camposFormulario.style.display = 'block';
     exibirTabela(e.target.value);
 });
 
-// Evento para enviar o formulário
+// Enviar formulário
 formulario.addEventListener('submit', (e) => {
     e.preventDefault();
 
     const tipoDado = selectTipoDado.value;
     const titulo = tituloInput.value;
     const descricao = descricaoTextarea.value;
+    const dataVencimentoInput = document.getElementById('data-vencimento');
+    const dataVencimento = dataVencimentoInput.value;
+
+    // --- CÓDIGO EDITADO AQUI ---
+    let dataVencimientoTimestamp = null;
+    if (dataVencimento) {
+        // Cria um objeto de data a partir da string no formato "YYYY-MM-DD"
+        // e define o horário para 12:00:00 para evitar problemas com fuso horário
+        const [ano, mes, dia] = dataVencimento.split('-').map(Number);
+        const dataParaSalvar = new Date(Date.UTC(ano, mes - 1, dia, 12));
+        dataVencimientoTimestamp = firebase.firestore.Timestamp.fromDate(dataParaSalvar);
+    }
 
     if (documentoIdParaEditar) {
-        // Se há um ID para editar, atualiza o documento
+        // Atualizar
         db.collection(colecaoParaEditar).doc(documentoIdParaEditar).update({
-            titulo: titulo,
-            descricao: descricao
+            titulo,
+            descricao,
+            dataVencimento: dataVencimientoTimestamp, // Use a nova variável
+            atualizadoEm: new Date()
         }).then(() => {
             alert('Dados atualizados com sucesso!');
             formulario.reset();
             documentoIdParaEditar = null;
             colecaoParaEditar = null;
-            const submitBtn = formulario.querySelector('button');
-            submitBtn.textContent = 'Adicionar'; // Volta para o texto original
-        }).catch(error => {
-            console.error('Erro ao atualizar dados:', error);
-        });
+            formulario.querySelector('button').textContent = 'Adicionar';
+        }).catch(error => console.error('Erro ao atualizar:', error));
     } else {
-        // Caso contrário, adiciona um novo documento
+        // Adicionar
         db.collection(tipoDado).add({
-            titulo: titulo,
-            descricao: descricao,
-            data: new Date()
+            titulo,
+            descricao,
+            dataVencimento: dataVencimientoTimestamp, // Use a nova variável
+            criadoEm: new Date()
         }).then(() => {
             alert(`${tipoDado.charAt(0).toUpperCase() + tipoDado.slice(1)} adicionado com sucesso!`);
             formulario.reset();
-        }).catch(error => {
-            console.error('Erro ao adicionar dado:', error);
-        });
+        }).catch(error => console.error('Erro ao adicionar:', error));
     }
 });
 
-// Função para exibir a tabela de dados
+// Exibir tabela
 function exibirTabela(colecao) {
-    // Limpa o conteúdo da tabela para inserir a nova
-    tabelasGerenciamento.innerHTML = '';
-
-    const tabelaHtml = `
+    tabelasGerenciamento.innerHTML = `
         <h3>${colecao.charAt(0).toUpperCase() + colecao.slice(1)}</h3>
         <table>
             <thead>
                 <tr>
                     <th>Título</th>
                     <th>Descrição</th>
+                    <th>Data Vencimento</th>
                     <th>Ações</th>
                 </tr>
             </thead>
-            <tbody id="tabela-${colecao}">
-            </tbody>
+            <tbody id="tabela-${colecao}"></tbody>
         </table>
     `;
-    tabelasGerenciamento.innerHTML = tabelaHtml;
+
     const tabelaCorpo = document.getElementById(`tabela-${colecao}`);
 
     db.collection(colecao).onSnapshot(snapshot => {
-        tabelaCorpo.innerHTML = ''; // Limpa a tabela para recriar com os dados atualizados
-
+        tabelaCorpo.innerHTML = '';
         snapshot.forEach(doc => {
             const dado = doc.data();
             const tr = document.createElement('tr');
 
-            // CORREÇÃO: Usamos <p class="item-descricao"> para manter a formatação do textarea
+            let dataVencFormatada = 'N/A';
+            if (dado.dataVencimento instanceof firebase.firestore.Timestamp) {
+                const dataVencimento = dado.dataVencimento.toDate();
+                // --- CÓDIGO EDITADO AQUI ---
+                const dia = String(dataVencimento.getUTCDate()).padStart(2, '0');
+                const mes = String(dataVencimento.getUTCMonth() + 1).padStart(2, '0');
+                const ano = dataVencimento.getUTCFullYear();
+                dataVencFormatada = `${dia}/${mes}/${ano}`;
+            }
+
             tr.innerHTML = `
                 <td data-label="Título">${dado.titulo}</td>
                 <td data-label="Descrição"><p class="item-descricao">${dado.descricao || 'N/A'}</p></td>
+                <td data-label="Data Vencimento">${dataVencFormatada}</td>
                 <td data-label="Ações">
                     <button class="editar-btn" data-id="${doc.id}" data-colecao="${colecao}">Editar</button>
                     <button class="excluir-btn" data-id="${doc.id}" data-colecao="${colecao}">Excluir</button>
@@ -114,61 +128,61 @@ function exibirTabela(colecao) {
             tabelaCorpo.appendChild(tr);
         });
 
-        // Adiciona os eventos aos botões de editar e excluir
-        document.querySelectorAll('.excluir-btn').forEach(button => {
-            button.addEventListener('click', (e) => {
-                const id = e.target.getAttribute('data-id');
-                const colecao = e.target.getAttribute('data-colecao');
-                excluirDado(colecao, id);
-            });
+        // Eventos de ação
+        document.querySelectorAll('.excluir-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => excluirDado(e.target.dataset.colecao, e.target.dataset.id));
         });
 
-        document.querySelectorAll('.editar-btn').forEach(button => {
-            button.addEventListener('click', (e) => {
-                const id = e.target.getAttribute('data-id');
-                const colecao = e.target.getAttribute('data-colecao');
-                editarDado(colecao, id);
-            });
+        document.querySelectorAll('.editar-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => editarDado(e.target.dataset.colecao, e.target.dataset.id));
         });
     });
 }
 
-// Função para excluir um dado do Firebase
+// Excluir
 function excluirDado(colecao, id) {
     if (confirm('Tem certeza que deseja excluir este item?')) {
         db.collection(colecao).doc(id).delete().then(() => {
             alert('Item excluído com sucesso!');
-        }).catch(error => {
-            console.error('Erro ao excluir item:', error);
-        });
+        }).catch(error => console.error('Erro ao excluir:', error));
     }
 }
 
-// Função para carregar os dados no formulário para edição
+// Editar
 function editarDado(colecao, id) {
-    // 1. Altera o valor da caixa de seleção e exibe os campos
     selectTipoDado.value = colecao;
     camposFormulario.style.display = 'block';
 
     db.collection(colecao).doc(id).get().then(doc => {
         if (doc.exists) {
             const dado = doc.data();
-            // 2. Preenche os campos do formulário
             tituloInput.value = dado.titulo;
             descricaoTextarea.value = dado.descricao || '';
 
-            // 3. Define as variáveis de controle para a atualização
+            // Limpa o campo de data de vencimento antes de preenchê-lo
+            const dataVencimentoInput = document.getElementById('data-vencimento');
+            dataVencimentoInput.value = '';
+
+            // Verifica se a data de vencimento existe e preenche o campo
+            if (dado.dataVencimento) {
+                let dataVenc;
+                if (dado.dataVencimento instanceof firebase.firestore.Timestamp) {
+                    dataVenc = dado.dataVencimento.toDate();
+                } else if (typeof dado.dataVencimento === 'string') {
+                    dataVenc = new Date(dado.dataVencimento);
+                }
+
+                // Verifica se a data é válida e a formata para o campo <input type="date">
+                if (dataVenc instanceof Date && !isNaN(dataVenc)) {
+                    dataVencimentoInput.value = dataVenc.toISOString().split('T')[0];
+                }
+            }
+
             documentoIdParaEditar = id;
             colecaoParaEditar = colecao;
-
-            // 4. Altera o texto do botão para indicar a edição
-            const submitBtn = formulario.querySelector('button');
-            submitBtn.textContent = 'Atualizar';
+            formulario.querySelector('button').textContent = 'Atualizar';
         }
-    }).catch(error => {
-        console.error('Erro ao buscar item para edição:', error);
-    });
+    }).catch(error => console.error('Erro ao buscar item para edição:', error));
 
-    // 5. Rola a tela para o topo para visualizar os inputs
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }

@@ -194,6 +194,37 @@ strong {
     }
 }
 
+/* Aumenta o tamanho da fonte para os alertas */
+.alerta .item-titulo {
+    font-size: 1.8em; /* Ajuste o tamanho conforme a sua preferência */
+    font-weight: bold;
+    color: #fff; /* Opcional: para destacar o texto */
+}
+
+.alerta .item-descricao,
+.alerta small {
+    font-size: 1.2em; /* Ajuste o tamanho da descrição e das informações adicionais */
+    color: #eee;
+}
+
+/* Animação de pisca para o box-shadow */
+@keyframes pisca-sombra {
+    0% {
+        box-shadow: 0 0 10px 5px rgba(255, 0, 0, 0.75); /* Sombra vermelha forte */
+    }
+    50% {
+        box-shadow: 0 0 5px 2px rgba(255, 0, 0, 0.25); /* Sombra vermelha mais fraca */
+    }
+    100% {
+        box-shadow: 0 0 10px 5px rgba(255, 0, 0, 0.75); /* Volta para forte */
+    }
+}
+
+/* Classe que aplica a animação ao container de alerta */
+.alerta.animado {
+    animation: pisca-sombra 2s infinite alternate; /* Duração de 2s, infinita e alternando entre os keyframes */
+}
+
 /* --- Responsividade para Telas Maiores (TVs) --- */
 @media (min-width: 1600px) {
     body {
