@@ -43,7 +43,7 @@ formulario.addEventListener('submit', (e) => {
     const dataVencimentoInput = document.getElementById('data-vencimento');
     const dataVencimento = dataVencimentoInput.value;
 
-    // --- CÓDIGO EDITADO AQUI ---
+    // Este é o seu código em `script_index.js`
     let dataVencimientoTimestamp = null;
     if (dataVencimento) {
         // Cria um objeto de data a partir da string no formato "YYYY-MM-DD"
@@ -142,9 +142,23 @@ function exibirTabela(colecao) {
 // Excluir
 function excluirDado(colecao, id) {
     if (confirm('Tem certeza que deseja excluir este item?')) {
-        db.collection(colecao).doc(id).delete().then(() => {
-            alert('Item excluído com sucesso!');
-        }).catch(error => console.error('Erro ao excluir:', error));
+        // 1. Apaga o documento na coleção original
+        db.collection(colecao).doc(id).delete()
+            .then(() => {
+                console.log(`[index] Documento excluído da coleção '${colecao}' com ID: ${id}`);
+
+                // 2. Tenta apagar o mesmo documento na coleção 'alertas'
+                //    (não precisa de .catch() aqui, pois se não existir, o Firebase não gera erro)
+                return db.collection('alertas').doc(id).delete();
+            })
+            .then(() => {
+                console.log(`[index] Documento excluído da coleção 'alertas' com o mesmo ID: ${id}`);
+                alert('Item excluído com sucesso!');
+            })
+            .catch(error => {
+                console.error('Erro ao excluir o item:', error);
+                alert('Erro ao excluir o item. Por favor, tente novamente.');
+            });
     }
 }
 
